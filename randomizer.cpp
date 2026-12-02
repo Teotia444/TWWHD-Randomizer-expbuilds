@@ -204,7 +204,7 @@ public:
         std::vector<Settings> settingsVector (numPlayers, config.settings);
 
 
-        Utility::platformLog(std::to_string(settingsVector[0].getSetting(Option::RandomizeCaveEntrances)));
+        //Utility::platformLog(std::to_string(settingsVector[0].getSetting(Option::RandomizeCaveEntrances)));
 
         if (generateWorlds(worlds, settingsVector, config.apPlando) != 0) {
             return 1;

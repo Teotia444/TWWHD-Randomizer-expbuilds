@@ -647,8 +647,6 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
             else settings.randomize_cave_entrances = ShuffleCaveEntrances::Disabled;
             if(fairy_fountain != 0) settings.randomize_cave_entrances = ShuffleCaveEntrances::CavesFairies;
 
-            Utility::platformLog("caves mode: " + std::to_string((int)settings.randomize_cave_entrances));
-
             if (settings.randomize_cave_entrances == ShuffleCaveEntrances::INVALID) {
                 if(!ignoreErrors) {
                     LOG_ERR_AND_RETURN(ConfigError::INVALID_VALUE);

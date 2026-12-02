@@ -725,7 +725,7 @@ EntrancePools createEntrancePools(World& world, std::set<EntranceType>& poolsToM
                           (mix_doors ? 1 : 0) +
                           (mix_misc ? 1 : 0);
 
-    Utility::platformLog("currently active:" + std::to_string(settings.mix_doors) + std::to_string(settings.randomize_door_entrances) +std::to_string(settings.randomize_misc_entrances) +std::to_string(settings.mix_misc));
+    //Utility::platformLog("currently active:" + std::to_string(settings.mix_doors) + std::to_string(settings.randomize_door_entrances) +std::to_string(settings.randomize_misc_entrances) +std::to_string(settings.mix_misc));
 
     // Determine entrance pools based on settings, to be shuffled in the order we set them by
     EntrancePools entrancePools = {};
@@ -801,11 +801,12 @@ EntrancePools createEntrancePools(World& world, std::set<EntranceType>& poolsToM
             typesToDecouple.push_back(EntranceType::CAVE);
             typesToDecouple.push_back(EntranceType::CAVE_REVERSE);
         }
-        // Don't randomize the cliff plateau upper isles grotto unless entrances are decoupled
-        else
-        {
-            filterAndEraseFromPool(entrancePools[EntranceType::CAVE], [](const Entrance* e){return e->getParentArea()->name == "Cliff Plateau Highest Isle";});
-        }
+        // this logic does not apply to AP as we always generate cliff plat in our plando regardless of decoupled
+        // // Don't randomize the cliff plateau upper isles grotto unless entrances are decoupled
+        // else
+        // {
+        //     filterAndEraseFromPool(entrancePools[EntranceType::CAVE], [](const Entrance* e){return e->getParentArea()->name == "Cliff Plateau Highest Isle";});
+        // }
     }
 
     if (settings.randomize_door_entrances)
