@@ -59,12 +59,9 @@ TextReplacements generate_text_replacements(World& world)
   const Item& beedle500          = world.locationTable["Rock Spire Isle - Beedle 500 Rupee Item"]->currentItem;
   const Item& beedle950          = world.locationTable["Rock Spire Isle - Beedle 950 Rupee Item"]->currentItem;
   const Item& beedle900          = world.locationTable["Rock Spire Isle - Beedle 900 Rupee Item"]->currentItem;
-  Utility::platformLog("final");
   const Item& octoFairyItem      = world.bigOctoFairyHint.location->currentItem;
-  Utility::platformLog("final");
 
   const std::string& octoFairyRegion    = world.bigOctoFairyHint.location->hintRegions.front();
-  Utility::platformLog("final");
 
   // Calculate articles for some replacements
   LOG_TO_DEBUG("Calculating text replacement articles/pronouns");
@@ -382,7 +379,7 @@ TextReplacements generate_text_replacements(World& world)
      //Custom AP Text
      {"00253",
      {{"English", word_wrap_string(u"You found an " + TEXT_COLOR_RED + u"Archipelago item!" + TEXT_COLOR_DEFAULT + u"\nThis item belongs to " + TEXT_COLOR_RED + u"another game" + TEXT_COLOR_DEFAULT + u". \nYou should tell your friends about it!\0"s, 43)},
-      {"Spanish", word_wrap_string(u"Haz un obtenido un " + TEXT_COLOR_RED + u"objeto de Archipelago!" + TEXT_COLOR_DEFAULT + u"\nEste objeto es para " + TEXT_COLOR_RED + u"otro juego" + TEXT_COLOR_DEFAULT + u". \nDicelo a tus amigos!\0"s, 43)},
+      {"Spanish", word_wrap_string(u"¡Has obtenido un " + TEXT_COLOR_RED + u"objeto de Archipelago!" + TEXT_COLOR_DEFAULT + u"\nEste objeto es para " + TEXT_COLOR_RED + u"otro juego" + TEXT_COLOR_DEFAULT + u". \n¡Díselo a tus amigos!\0"s, 43)},
       {"French",  word_wrap_string(u"Vous recevez un " + TEXT_COLOR_RED + u"objet d'Archipelago!" + TEXT_COLOR_DEFAULT + u"\nCet objet appartient à " + TEXT_COLOR_RED + u"un autre jeu" + TEXT_COLOR_DEFAULT + u". \nVous devriez prévenir vos amis!\0"s, 43)}}},
  };
 }
