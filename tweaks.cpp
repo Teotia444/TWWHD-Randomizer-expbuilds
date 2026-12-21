@@ -2717,6 +2717,7 @@ TweakError make_tingle_statue_reward_rupee_rainbow_colored() {
 
 TweakError show_ap_slot_on_title_screen(const std::u16string& name, const std::u16string& hash) { // make sure both are null terminated
     using namespace NintendoWare::Layout;
+    Utility::platformLog(Utility::toUtf8String(hash));
 
     RandoSession::CacheEntry& entry = g_session.openGameFile("content/Common/Layout/Title_00.szs@YAZ0@SARC@blyt/Title_00.bflyt@BFLYT");
     
@@ -2728,19 +2729,18 @@ TweakError show_ap_slot_on_title_screen(const std::u16string& name, const std::u
         txt1& textPane = *dynamic_cast<txt1*>(newPane.pane.get());
         textPane.name = "T_apslot";
         textPane.name.resize(0x18);
-        if((hash.length()) * 2 < name.length()) {
-            textPane.text = u"Slot name:\n" + name + u"\n\nAP Hash:\n" + hash;
-            textPane.translation.Y = -75.0f;
-        }
-        else {
-            textPane.text = u"Slot name: " + name + u"\nAP Hash:\n" + hash;
-            textPane.translation.Y = -90.0f;
-        }
+        textPane.text = u"Slot name: \n"s + name + u"\nAP Seed:\n"s + hash;
+        textPane.translation.X = -495.0f;
+        textPane.translation.Y = -80.0f;
+
+
+        textPane.fontSizeX /= 1.1;
+        textPane.fontSizeY /= 1.1;
         textPane.fontIndex = 0;
-        textPane.restrictedLen = (12 + hash.length()) * 2;
-        textPane.lineAlignment = txt1::LineAlignment::CENTER;
-        textPane.translation.X = -491.0f;
-        textPane.width = 205.0f;
+        textPane.restrictedLen = textPane.text.length() * 2 + 2;
+        textPane.lineAlignment = txt1::LineAlignment::LEFT;
+        
+        textPane.width = 450.0f;
         textPane.height = 100.0f;
 
         return true;
