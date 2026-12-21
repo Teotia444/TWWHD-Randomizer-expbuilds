@@ -1,5 +1,6 @@
 #pragma once
 
+#include <libs/yaml.hpp>
 #include <vector>
 #include <set>
 
@@ -223,6 +224,7 @@ enum struct Option {
     AP3DModel,
     SGIM,
 
+    PregenHints,
 
     DamageMultiplier,
 
@@ -323,6 +325,8 @@ public:
     PigColor pig_color;
     AP3DModel ap3DModel;
     SGIM sgim;
+
+    YAML::Node pregen_hints;
 
     std::vector<GameItem> starting_gear;
     std::set<std::string> excluded_locations;

@@ -304,6 +304,47 @@ static HintError generatePathHintMessage(Location* location, Location* goalLocat
 
 static HintError generatePathHintLocations(World& world, std::list<Hint>& hints)
 {
+    if(!world.getSettings().pregen_hints.IsNull()){
+        YAML::Node path = world.getSettings().pregen_hints["path"];
+        for (auto it = path.begin(); it != path.end(); ++it)
+        {
+            Area* currentArea = world.getArea(it->second["from"].as<std::string>());
+            Area* leadingArea = world.getArea(it->first.as<std::string>());
+            Location* from = new Location();
+            Location* to = new Location();
+            from->world = &world;
+            to->world = &world;
+            
+            if(currentArea != nullptr) {
+                from->hintRegions = currentArea->findHintRegions();
+                for (auto& hintRegion : from->hintRegions)
+                {
+                    hintRegion += " (" + it->second["from_player"].as<std::string>() + ")";
+                }
+                
+            } 
+            else {
+                from->hintRegions = {it->second["from"].as<std::string>() + " (" + it->second["from_player"].as<std::string>() + ")"};
+            }
+
+            if(leadingArea != nullptr) {
+                for (const auto& language : Text::supported_languages)
+                {
+                    to->goalNames[language] = world.getUTF8HintRegion(leadingArea->findHintRegions().front(), language);
+                }
+            } 
+            else {
+                for (const auto& language : Text::supported_languages)
+                {
+                    to->goalNames[language] = it->first.as<std::string>();
+                }
+            }
+
+            LOG_AND_RETURN_IF_ERR(generatePathHintMessage(from, to, hints));
+        }
+        return HintError::NONE;
+    }
+
     // Shuffle each pool of path locations so that their orders are random
     std::vector<Location*> goalLocations = {};
     for (auto& goalLocation : world.goalLocations)
@@ -380,6 +421,16 @@ static HintError generateBarrenHintMessage(const std::string& barrenRegion, std:
 
 static HintError generateBarrenHintLocations(World& world, std::list<Hint>& hints)
 {
+    if(!world.getSettings().pregen_hints.IsNull()){
+        
+        YAML::Node barren = world.getSettings().pregen_hints["barren"];
+        for (auto it = barren.begin(); it != barren.end(); ++it)
+        {
+            LOG_AND_RETURN_IF_ERR(generateBarrenHintMessage(it->as<std::string>(), hints, world));
+        }
+        return HintError::NONE;
+    }
+
     std::vector<std::string> barrenPool = {};
     std::vector<double> barrenDistributions = {};
     for (auto& [barrenRegion, barrenLocations] : world.barrenRegions)
@@ -534,18 +585,33 @@ static HintError generateItemHintLocations(World& world, std::list<Hint>& hints)
            }
     }
 
-    // Then, choose randomly from the vector until we've selected an appropriate number of hints
-    for (uint8_t i = 0; i < world.getSettings().item_hints; i++)
-    {
-        if (possibleItemHintLocations.empty())
+    if(!world.getSettings().pregen_hints.IsNull()){
+        YAML::Node item = world.getSettings().pregen_hints["item"];
+        for (auto it = item.begin(); it != item.end(); ++it)
         {
-            LOG_TO_DEBUG("No more possible item hint locations.")
-            break;
+            Location* loc = new Location();
+            loc->currentItem.displayName = it->second["item"].as<std::string>();
+            loc->currentItem.playerName = it->second["player_name"].as<std::string>();
+            loc->progression = it->second["classification"].as<std::string>().find("progression") != std::string::npos;
+            loc->world = &world;
+            loc->hintRegions = {it->first.as<std::string>()};
+            LOG_AND_RETURN_IF_ERR(generateItemHintMessage(loc, hints));
         }
-        auto hintLocation = popRandomElement(possibleItemHintLocations);
-        LOG_AND_RETURN_IF_ERR(generateItemHintMessage(hintLocation, hints));
-        hintLocation->hasBeenHinted = true;
-        LOG_TO_DEBUG("Chose \"" + hintLocation->getName() + "\" as item hint location");
+    }
+    else{ 
+        // Choose randomly from the vector until we've selected an appropriate number of hints
+        for (uint8_t i = 0; i < world.getSettings().item_hints; i++)
+        {
+            if (possibleItemHintLocations.empty())
+            {
+                LOG_TO_DEBUG("No more possible item hint locations.")
+                break;
+            }
+            auto hintLocation = popRandomElement(possibleItemHintLocations);
+            LOG_AND_RETURN_IF_ERR(generateItemHintMessage(hintLocation, hints));
+            hintLocation->hasBeenHinted = true;
+            LOG_TO_DEBUG("Chose \"" + hintLocation->getName() + "\" as item hint location");
+        }
     }
 
     // Choose one more potential item hint to give to the big octo great fairy.
@@ -644,6 +710,30 @@ static HintError generateAlwaysHints(World& world, std::list<Hint>& hints)
 
 static HintError generateLocationHintLocations(World& world, std::list<Hint>& hints, uint8_t numLocationHints)
 {
+    if(!world.getSettings().pregen_hints.IsNull()){
+        YAML::Node item = world.getSettings().pregen_hints["location"];
+        for (auto it = item.begin(); it != item.end(); ++it)
+        {
+            Location* loc;
+            if(world.locationTable.find(it->first.as<std::string>()) != world.locationTable.end())
+                loc = world.locationTable.at(it->first.as<std::string>()).get();
+            else {
+                loc = new Location();
+                loc->currentItem.displayName = it->second["item"].as<std::string>();
+                loc->currentItem.playerName = it->second["player_name"].as<std::string>();
+                loc->progression = it->second["classification"].as<std::string>().find("progression") != std::string::npos;
+                loc->world = &world;
+                for(auto language : Text::supported_languages){
+                    loc->names[language] = {it->first.as<std::string>()};
+                }
+            }
+            
+            LOG_AND_RETURN_IF_ERR(generateLocationHintMessage(loc, hints));
+        }
+        return HintError::NONE;
+    }
+
+
     std::vector<Location*> sometimesLocations = {};
 
     // Gather all the sometimes locations

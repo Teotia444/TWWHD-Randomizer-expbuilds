@@ -3,6 +3,7 @@
 #include <filetypes/util/msbtMacros.hpp>
 #include <utility/string.hpp>
 #include <utility/text.hpp>
+#include <utility/platform.hpp>
 
 #define IS_PLURAL(item, language) item.getWorld()->itemTranslations[item.getGameItemId()][language].plurality == Plurality::PLURAL
 #define IS_SINGULAR(item, language) item.getWorld()->itemTranslations[item.getGameItemId()][language].plurality == Plurality::SINGULAR
@@ -58,8 +59,12 @@ TextReplacements generate_text_replacements(World& world)
   const Item& beedle500          = world.locationTable["Rock Spire Isle - Beedle 500 Rupee Item"]->currentItem;
   const Item& beedle950          = world.locationTable["Rock Spire Isle - Beedle 950 Rupee Item"]->currentItem;
   const Item& beedle900          = world.locationTable["Rock Spire Isle - Beedle 900 Rupee Item"]->currentItem;
+  Utility::platformLog("final");
   const Item& octoFairyItem      = world.bigOctoFairyHint.location->currentItem;
+  Utility::platformLog("final");
+
   const std::string& octoFairyRegion    = world.bigOctoFairyHint.location->hintRegions.front();
+  Utility::platformLog("final");
 
   // Calculate articles for some replacements
   LOG_TO_DEBUG("Calculating text replacement articles/pronouns");

@@ -801,6 +801,13 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
                 }
               }
         }
+
+        if(!root["Hints"]) {
+            Utility::platformLog("Warning: Could not fetch hints section. Bad APTWWHD?");
+        }
+        else {
+            settings.pregen_hints = root["Hints"];
+        }
     }
 
     /*if(!preferencesRoot["target_type"]) {

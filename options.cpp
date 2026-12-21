@@ -139,6 +139,8 @@ void Settings::resetDefaultPreferences(const bool& paths) {
     ap3DModel = AP3DModel::LETTER;
     sgim = SGIM::GENERICAP;
 
+    pregen_hints = NULL;
+
     target_type = TargetTypePreference::Hold;
     camera = CameraPreference::Standard;
     first_person_camera = FirstPersonCameraPreference::Standard;
@@ -299,6 +301,7 @@ uint8_t Settings::getSetting(const Option& option) const {
         // Can't return these like everything else, just here as placeholder
         case Option::StartingGear:
         case Option::ExcludedLocations:
+        case Option::PregenHints:
             return 0;
         case Option::StartingHP:
             return starting_pohs;
@@ -512,6 +515,7 @@ void Settings::setSetting(const Option& option, const size_t& value) {
         // Can't set these like everything else, just here as placeholder
         case Option::StartingGear: 
         case Option::ExcludedLocations:
+        case Option::PregenHints:
             return;
         case Option::StartingHP:
             starting_pohs = value; return;
@@ -1095,6 +1099,7 @@ Option nameToSetting(const std::string& name) {
         {"CTMC", Option::CTMC},
         {"Same Game Item Model", Option::SGIM},
         {"AP 3D Model", Option::AP3DModel},
+        {"Pregen Hints", Option::PregenHints},
         {"Pig Color", Option::PigColor},
         {"Starting Gear", Option::StartingGear},
         {"Excluded Locations", Option::ExcludedLocations},
@@ -1208,6 +1213,7 @@ std::string settingToName(const Option& setting) {
         {Option::CTMC, "CTMC"},
         {Option::SGIM, "Same Game Item Model"},
         {Option::AP3DModel, "AP3DModel"},
+        {Option::PregenHints, "Pregen Hints"},
         {Option::PigColor, "PigColor"},
         {Option::StartingGear, "Starting Gear"},
         {Option::ExcludedLocations, "Excluded Locations"},
