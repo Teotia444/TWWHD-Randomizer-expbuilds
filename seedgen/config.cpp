@@ -804,6 +804,7 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
 
         if(!root["Hints"]) {
             Utility::platformLog("Warning: Could not fetch hints section. Bad APTWWHD?");
+            settings.pregen_hints = YAML::Node(YAML::NodeType::Null);
         }
         else {
             settings.pregen_hints = root["Hints"];
