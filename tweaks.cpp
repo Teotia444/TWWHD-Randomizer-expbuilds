@@ -2717,7 +2717,6 @@ TweakError make_tingle_statue_reward_rupee_rainbow_colored() {
 
 TweakError show_ap_slot_on_title_screen(const std::u16string& name, const std::u16string& hash) { // make sure both are null terminated
     using namespace NintendoWare::Layout;
-    Utility::platformLog(Utility::toUtf8String(hash));
 
     RandoSession::CacheEntry& entry = g_session.openGameFile("content/Common/Layout/Title_00.szs@YAZ0@SARC@blyt/Title_00.bflyt@BFLYT");
     
@@ -2746,6 +2745,37 @@ TweakError show_ap_slot_on_title_screen(const std::u16string& name, const std::u
         return true;
     });
     
+    return TweakError::NONE;
+}
+
+TweakError replace_controller_and_file_selection_text(const std::u16string& name, const std::u16string& seed){
+    // TODO: check spanish translation
+
+    const std::unordered_map<std::string, std::u16string> slotText = {
+        {"English", u"Slot Name: "s},
+        {"Spanish", u"Nombre del Slot: "s},
+        {"French", u"Nom du Slot: "s},
+    };
+
+    const std::unordered_map<std::string, std::u16string> seedText = {
+        {"English", u"Current Seed: "s},
+        {"Spanish", u"Seed actual: "s},
+        {"French", u"Seed actuelle: "s},
+    };
+
+    for (const auto& language : Text::supported_languages){
+        RandoSession::CacheEntry& entry = g_session.openGameFile("content/Common/Pack/permanent_2d_Us" + language + ".pack@SARC@StartSequeneBG_00_msbt.szs@YAZ0@SARC@StartSequeneBG_00.msbt@MSBT");
+        entry.addAction([name, seed, slotText, seedText, language](RandoSession* session, FileType* data) -> int {
+            CAST_ENTRY_TO_FILETYPE(msbt, FileTypes::MSBTFile, data);
+            // File Selection -> Slot Name: ___
+            msbt.messages_by_label.at("T_Header_00_Save_00").text.message = slotText.at(language) + name + u"\0"s;
+            // Controller Selection -> Current Seed: ___
+            msbt.messages_by_label.at("T_Header_00_SelectCont").text.message = seedText.at(language) + seed + u"\0"s;
+            
+            return true;
+        });
+    }
+
     return TweakError::NONE;
 }
 
@@ -4366,6 +4396,7 @@ TweakError apply_necessary_tweaks(const Settings& settings) {
     TWEAK_ERR_CHECK(update_tingle_statue_item_get_funcs());
     TWEAK_ERR_CHECK(make_tingle_statue_reward_rupee_rainbow_colored());
     TWEAK_ERR_CHECK(show_ap_slot_on_title_screen(u16_name, u16_hash));
+    TWEAK_ERR_CHECK(replace_controller_and_file_selection_text(u16_name, u16_hash));
     TWEAK_ERR_CHECK(implement_key_bag());
     TWEAK_ERR_CHECK(add_chest_in_place_jabun_cutscene());
     TWEAK_ERR_CHECK(add_chest_in_place_master_sword());
