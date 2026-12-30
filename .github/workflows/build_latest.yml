@@ -11,11 +11,11 @@ jobs:
   build-wiiu:
     uses: ./.github/workflows/build_wiiu.yml
 
-  build-mac-x64:
-    uses: ./.github/workflows/build_mac_x64.yml
+  # build-mac-x64:
+  #   uses: ./.github/workflows/build_mac_x64.yml
 
-  build-mac-arm:
-    uses: ./.github/workflows/build_mac_arm.yml
+  # build-mac-arm:
+  #   uses: ./.github/workflows/build_mac_arm.yml
 
   build-linux-x64:
     uses: ./.github/workflows/build_linux_x64.yml
