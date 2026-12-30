@@ -2818,6 +2818,8 @@ TweakError show_dungeon_markers_on_chart(World& world) {
 
     std::unordered_multiset<uint8_t> room_numbers;
     for(const auto& [name, dungeon] : world.dungeons) {
+        if(world.getSettings().num_required_dungeons == 0) break;
+
         if (dungeon.isRequiredDungeon)
         {
             // Get island of associated boss room

@@ -699,6 +699,10 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
         GET_AP_FIELD(root, "skip_rematch_bosses", "Options", settings.skip_rematch_bosses)
         //GET_AP_FIELD(root, "invert_sea_compass_x_axis", "Options", settings.invert_sea_compass_x_axis)
         GET_AP_FIELD(root, "num_required_bosses", "Options", settings.num_required_dungeons)
+        int reqBoss;
+        GET_AP_FIELD(root, "required_bosses", "Options", reqBoss)
+        if(reqBoss == 0) settings.num_required_dungeons = 0; //kinda patchy, idk
+
         //GET_AP_FIELD(root, "damage_multiplier", "Options", settings.damage_multiplier);
         GET_AP_FIELD(root, "chest_type_matches_contents", "Options", settings.chest_type_matches_contents)
         int swordMode;
@@ -811,7 +815,7 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
         }
     }
 
-    /*if(!preferencesRoot["target_type"]) {
+    if(!preferencesRoot["target_type"]) {
         if (!ignoreErrors) LOG_ERR_AND_RETURN(ConfigError::MISSING_KEY);
     }
     else {
@@ -824,9 +828,9 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
                 settings.target_type = TargetTypePreference::Hold;
             }
           }
-    }*/
+    }
 
-    /*if(!preferencesRoot["camera"]) {
+    if(!preferencesRoot["camera"]) {
         if (!ignoreErrors) LOG_ERR_AND_RETURN(ConfigError::MISSING_KEY);
     }
     else {
@@ -884,7 +888,7 @@ ConfigError Config::loadFromFile(const fspath& filePath, const fspath& preferenc
                 settings.ui_display = UIDisplayPreference::On;
             }
           }
-    }*/
+    }
 
     /*if(!root["starting_gear"] || (!root["starting_gear"].IsSequence() && root["starting_gear"].as<std::string>() != "None")) {
         if(!ignoreErrors) LOG_ERR_AND_RETURN(ConfigError::MISSING_KEY);
