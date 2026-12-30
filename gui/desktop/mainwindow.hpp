@@ -128,6 +128,7 @@ public:
     void set_current_tracker_area(const std::string& areaPrefix);
     void update_tracker();
     void setup_tracker_entrances();
+    void load_tracker_preferences();
     void load_tracker_autosave();
     void autosave_current_tracker();
     bool autosave_current_tracker_config();

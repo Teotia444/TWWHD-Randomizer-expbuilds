@@ -133,7 +133,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->install_custom_model->setVisible(false);
     // Setup Tracker
     initialize_tracker();
-    load_tracker_autosave();
+    load_tracker_preferences();
+
     ui->ap_ip->setText(QString::fromStdString(trackerPreferences.serverIp));
     ui->ap_player_name->setText(QString::fromStdString(trackerPreferences.serverSlot));
     ui->ap_password->setText(QString::fromStdString(trackerPreferences.serverPassword));
@@ -145,6 +146,9 @@ MainWindow::MainWindow(QWidget *parent)
         messageBox.critical(0,"Error","Invalid connection to the server! Make sure the IP address is correct. Error: " + apWS.errorString());
         messageBox.setFixedSize(500,200);
     });
+
+    // hide the "Start new tracker" button as AP should handle that
+    ui->start_tracker_button->setVisible(false);
 }
 
 MainWindow::~MainWindow()
@@ -1443,9 +1447,22 @@ void MainWindow::on_aptwwhd_browse_button_clicked()
 
 void MainWindow::on_connect_ap_button_clicked()
 {
+    std::string old_server_ip = trackerPreferences.serverIp;
+    std::string old_slot_name = trackerPreferences.serverSlot;
+
     trackerPreferences.serverIp=ui->ap_ip->text().toStdString();
     trackerPreferences.serverSlot=ui->ap_player_name->text().toStdString();
     trackerPreferences.serverPassword=ui->ap_password->text().toStdString();
+    autosave_current_tracker_preferences();
+
+
+    if (!std::filesystem::exists(trackerPreferences.autosaveFilePath) || old_server_ip != ui->ap_ip->text() || old_slot_name != ui->ap_player_name->text())
+    {
+        // Create an empty autosave based on our settings
+        trackerPreferences.autosaveFilePath = Utility::get_app_save_path() / "tracker_autosave.yaml";
+        initialize_tracker_world(config.settings);
+        autosave_current_tracker();
+    }
 
     initialConnectMsg.setText(QString::fromStdString("Connecting to " + trackerPreferences.serverIp + " with slot " + trackerPreferences.serverSlot + "..."));
     initialConnectMsg.setInformativeText(QString::fromStdString("This may take a quick minute if you're connecting on a server with a lot already checked!"));
@@ -1484,10 +1501,6 @@ void MainWindow::on_connect_ap_button_clicked()
     if(ui->ap_ip->text().contains("://")) urlPrefix = "";
     QUrl url = urlPrefix + ui->ap_ip->text();
     apWS.open(url);
-    initialize_tracker_world(config.settings);
-
-    // Get the first search iteration
-    update_tracker();
     switch_to_overworld_tracker();
 }
 
@@ -1560,6 +1573,7 @@ void MainWindow::update_items(std::map<std::string, int> toUpgradeList){
     }
 }
 
+static bool firstReceivedItemsPackage = false;
 
 void MainWindow::on_ap_message(QString message){
     QJsonDocument doc = QJsonDocument::fromJson(message.toUtf8());
@@ -1634,6 +1648,11 @@ void MainWindow::on_ap_message(QString message){
             else itemsUpdate[itemName.toStdString()]++;
             trackerInventory.emplace_back(item);
             //update_items(item);
+        }
+        if(!firstReceivedItemsPackage){
+            // stupid hack to let both the server give new items and the autosave time to kick in. Originally I thought of like xoring ap/autosave data for items, but thinking back idk if this is the move
+            load_tracker_autosave();
+            firstReceivedItemsPackage = true;
         }
         initialConnectMsg.hide();
         initialConnectMsg.close();

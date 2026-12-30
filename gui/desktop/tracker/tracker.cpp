@@ -497,7 +497,7 @@ bool MainWindow::autosave_current_tracker_preferences()
     return true;
 }
 
-void MainWindow::load_tracker_autosave()
+void MainWindow::load_tracker_preferences()
 {
     const fspath& preferencesPath = Utility::get_app_save_path() / "tracker_preferences.yaml";
     if(!std::filesystem::exists(preferencesPath)) {
@@ -596,6 +596,12 @@ void MainWindow::load_tracker_autosave()
     {
         trackerPreferences.serverPassword = pref["server_password"].as<std::string>();
     }
+}
+
+void MainWindow::load_tracker_autosave()
+{
+    const fspath& preferencesPath = Utility::get_app_save_path() / "tracker_preferences.yaml";
+    load_tracker_preferences();
 
     if (!std::filesystem::exists(trackerPreferences.autosaveFilePath))
     {
@@ -611,7 +617,6 @@ void MainWindow::load_tracker_autosave()
         return;
     }
     trackerConfig.settings.excluded_locations = config.settings.excluded_locations; // also hacky but we need this to fetch which locs are hidden in the yaml
-
     YAML::Node root;
     if(!LoadYAML(root, trackerPreferences.autosaveFilePath)) {
         show_warning_dialog("Could not load tracker autosave config");
@@ -688,8 +693,7 @@ void MainWindow::load_tracker_autosave()
             requiredBosses_.insert(boss.as<std::string>());
         }
     }
-
-    initialize_tracker_world(config.settings, markedItems, markedLocations, entranceConnections, chartMappings, requiredBosses_, true);
+    initialize_tracker_world(config.settings, {}, markedLocations, entranceConnections, chartMappings, requiredBosses_, true);
 
     update_tracker();
 }
