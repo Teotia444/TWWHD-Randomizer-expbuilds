@@ -964,21 +964,21 @@
     Note Areas: 
       - Windfall Cafe Bar
 
-- Names:
-    English: Windfall Island - Lenzo Bring Forest Firefly
-    Spanish: Isla Taura - Llevar Luciérnaga del Bosque a Don Obturo
-    French: Mercantîle - Apporter une Luciole de la Forêt à Autofocus
-  Original Item: Joy Pendant
-  Category:
-    - Long Side Quest
-  Hint Priority: Sometimes
-  Type: RPX
-  Offsets:
-    - 0x022CFAAB
-  Tracker Data:
-    Note: This location requires bottling a forest firefly from Forest Haven.<hr>
-    Note Areas: 
-      - Forest Haven Interior
+# - Names:
+#     English: Windfall Island - Lenzo Bring Forest Firefly
+#     Spanish: Isla Taura - Llevar Luciérnaga del Bosque a Don Obturo
+#     French: Mercantîle - Apporter une Luciole de la Forêt à Autofocus
+#   Original Item: Joy Pendant
+#   Category:
+#     - Long Side Quest
+#   Hint Priority: Sometimes
+#   Type: RPX
+#   Offsets:
+#     - 0x022CFAAB
+#   Tracker Data:
+#     Note: This location requires bottling a forest firefly from Forest Haven.<hr>
+#     Note Areas: 
+#       - Forest Haven Interior
 
 - Names:
     English: Windfall Island - House of Wealth Chest

@@ -638,7 +638,7 @@
 - Name: Windfall Lenzo's House Lower
   Locations:
       Windfall Island - Lenzo Become Assistant: can_access(Windfall Island) and can_access(Windfall Cafe Bar) and 'Can_Start_Lenzo_Quest'
-      Windfall Island - Lenzo Bring Forest Firefly: can_access(Windfall Island) and can_access(Windfall Cafe Bar) and 'Can_Start_Lenzo_Quest' and 'Can_Get_Forest_Firefly'
+      # Windfall Island - Lenzo Bring Forest Firefly: can_access(Windfall Island) and can_access(Windfall Cafe Bar) and 'Can_Start_Lenzo_Quest' and 'Can_Get_Forest_Firefly'
   Exits:
       Windfall Island: Nothing
 
