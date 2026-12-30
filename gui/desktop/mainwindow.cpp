@@ -1456,7 +1456,7 @@ void MainWindow::on_connect_ap_button_clicked()
     autosave_current_tracker_preferences();
 
 
-    if (!std::filesystem::exists(trackerPreferences.autosaveFilePath) || old_server_ip != ui->ap_ip->text() || old_slot_name != ui->ap_player_name->text())
+    if (!std::filesystem::exists(trackerPreferences.autosaveFilePath) || old_server_ip != ui->ap_ip->text().toStdString() || old_slot_name != ui->ap_player_name->text().toStdString())
     {
         // Create an empty autosave based on our settings
         trackerPreferences.autosaveFilePath = Utility::get_app_save_path() / "tracker_autosave.yaml";
